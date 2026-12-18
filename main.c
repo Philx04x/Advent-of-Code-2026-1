@@ -41,9 +41,19 @@ int main() {
 
     sort_map(&m);
 
+    puts("Most often:");
     for (int i = 0; i < 3; ++i) {
         const int elem = m.elem[i].key;
         const int count = m.elem[i].count;
+
+        printf("#%d: %d mit Count: %d\n", i+1, elem, count);
+    }
+
+    puts("Least Often:");
+    const int offset = m.offset;
+    for (int i = 0; i < 3; ++i) {
+        const int elem = m.elem[offset - 1 - i].key;
+        const int count = m.elem[offset - 1 - i].count;
 
         printf("#%d: %d mit Count: %d\n", i+1, elem, count);
     }
